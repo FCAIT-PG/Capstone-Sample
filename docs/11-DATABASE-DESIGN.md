@@ -1,22 +1,22 @@
-# 15. Database Design
+# 11. Database Design
 
-## 15.1 Choice of Database
+## 11.1 Choice of Database
 
 PostgreSQL was chosen over a NoSQL store because the core entities — users, sellers, products, orders, order items — have well-defined relationships and the system depends on transactional integrity (e.g. an order placement must atomically create the order, order items, and decrement stock, or roll back entirely). A relational database with proper foreign keys and transactions is a better fit than a document store here.
 
 The one place schema flexibility was needed — product attributes vary by category (a T-shirt has "size" and "colour"; a laptop has "RAM" and "storage") — is handled with a `JSONB` column on `products` rather than a separate document database, avoiding a two-database architecture for a single flexible field.
 
-## 15.2 Entity-Relationship Diagram
+## 11.2 Entity-Relationship Diagram
 
 ![Entity-relationship diagram](diagrams/er-diagram.png)
 
-The diagram shows the seven tables of the system and how they relate. Every account, whatever its role, is a row in `users`. A user with the `seller` role also has exactly one row in `sellers` that holds the store details. This is why `sellers` hangs off `users` and is not a separate kind of login. Customers and administrators have no `sellers` row. The same data as it appears in the application code is shown in the class diagram in section 14.1.
+The diagram shows the seven tables of the system and how they relate. Every account, whatever its role, is a row in `users`. A user with the `seller` role also has exactly one row in `sellers` that holds the store details. This is why `sellers` hangs off `users` and is not a separate kind of login. Customers and administrators have no `sellers` row. The same data as it appears in the application code is shown in the class diagram in section 10.1.
 
-## 15.3 Data Dictionary
+## 11.3 Data Dictionary
 
 All identifiers are UUIDs. Money is stored as integers in paise (hundredths of a rupee). Timestamps are stored without time zone and are assumed to be in UTC.
 
-### 15.3.1 `users`
+### 11.3.1 `users`
 
 All registered accounts (customers, sellers, and administrators).
 
@@ -29,7 +29,7 @@ All registered accounts (customers, sellers, and administrators).
 | `role` | VARCHAR(10) | NOT NULL, CHECK in (`customer`, `seller`, `admin`), default `customer` | Role that controls what the user can access |
 | `created_at` | TIMESTAMP | NOT NULL, default current time | When the account was created |
 
-### 15.3.2 `sellers`
+### 11.3.2 `sellers`
 
 Store details for users who sell on the platform.
 
@@ -41,7 +41,7 @@ Store details for users who sell on the platform.
 | `approval_status` | VARCHAR(10) | NOT NULL, CHECK in (`pending`, `approved`, `rejected`), default `pending` | Administrator decision; only approved sellers can list products |
 | `created_at` | TIMESTAMP | NOT NULL, default current time | When the seller registered |
 
-### 15.3.3 `products`
+### 11.3.3 `products`
 
 Items listed for sale by sellers.
 
@@ -51,14 +51,14 @@ Items listed for sale by sellers.
 | `seller_id` | UUID | NOT NULL, foreign key to `sellers.id` | The seller who lists the product |
 | `title` | VARCHAR(200) | NOT NULL | Product title |
 | `description` | TEXT |  | Product description |
-| `category` | VARCHAR(50) | NOT NULL, CHECK in (`Electronics`, `Fashion`, `Home & Kitchen`, `Books`, `Beauty`, `Sports`, `Toys`, `Grocery`) | One of the 8 platform categories (the same 8 the category suggestion model predicts, section 10.10) |
+| `category` | VARCHAR(50) | NOT NULL, CHECK in (`Electronics`, `Fashion`, `Home & Kitchen`, `Books`, `Beauty`, `Sports`, `Toys`, `Grocery`) | One of the 8 platform categories (the same 8 the category suggestion model predicts, section 6.10) |
 | `price_paise` | INTEGER | NOT NULL, CHECK 0 or more | Price in paise (hundredths of a rupee), stored as an integer to avoid rounding errors |
 | `stock` | INTEGER | NOT NULL, CHECK 0 or more | Units currently available |
 | `attributes` | JSONB | default empty object | Category-specific details such as size or colour |
 | `is_active` | BOOLEAN | NOT NULL, default `true` | `false` once the seller deletes the product; inactive products are hidden from the catalogue but kept for past orders |
 | `created_at` | TIMESTAMP | NOT NULL, default current time | When the product was listed |
 
-### 15.3.4 `cart_items`
+### 11.3.4 `cart_items`
 
 Products a customer has added to their cart but not yet ordered.
 
@@ -71,7 +71,7 @@ Products a customer has added to their cart but not yet ordered.
 | `added_at` | TIMESTAMP | NOT NULL, default current time | When the item was added |
 |  |  | UNIQUE (`user_id`, `product_id`) | A product appears once per cart; quantity is updated instead of adding a duplicate |
 
-### 15.3.5 `orders`
+### 11.3.5 `orders`
 
 One row per checkout. It may contain items from several sellers.
 
@@ -83,7 +83,7 @@ One row per checkout. It may contain items from several sellers.
 | `total_paise` | INTEGER | NOT NULL, CHECK 0 or more | Total amount in paise |
 | `created_at` | TIMESTAMP | NOT NULL, default current time | When the order was placed |
 
-### 15.3.6 `order_items`
+### 11.3.6 `order_items`
 
 The individual products inside an order. Fulfilment is tracked here because each item belongs to one seller.
 
@@ -95,10 +95,10 @@ The individual products inside an order. Fulfilment is tracked here because each
 | `quantity` | INTEGER | NOT NULL, CHECK greater than 0 | Number of units ordered |
 | `price_at_purchase_paise` | INTEGER | NOT NULL, CHECK 0 or more | Unit price at the time of purchase, so later price changes do not affect past orders |
 | `fulfilment_status` | VARCHAR(15) | NOT NULL, CHECK in (`pending`, `shipped`, `delivered`), default `pending` | Fulfilment state, updated by the seller |
-| `shipped_at` | TIMESTAMP |  | When the seller marked the item shipped; used for "Average Days to Ship" in section 17.4 |
+| `shipped_at` | TIMESTAMP |  | When the seller marked the item shipped; used for "Average Days to Ship" in section 13.4 |
 | `delivered_at` | TIMESTAMP |  | When the seller marked the item delivered |
 
-### 15.3.7 `payments`
+### 11.3.7 `payments`
 
 The payment attempt for an order, as reported by the payment gateway.
 
@@ -113,7 +113,7 @@ The payment attempt for an order, as reported by the payment gateway.
 | `created_at` | TIMESTAMP | NOT NULL, default current time | When the payment record was created |
 | `confirmed_at` | TIMESTAMP |  | When the gateway confirmed the payment |
 
-## 15.4 Relationships and Constraints
+## 11.4 Relationships and Constraints
 
 | Parent table | Child table | Relationship | Foreign key | Meaning |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ The payment attempt for an order, as reported by the payment gateway.
 | `orders` | `order_items` | One to many | `order_items.order_id` | An order contains many items |
 | `orders` | `payments` | One to zero-or-one | `payments.order_id` | An order has at most one payment record |
 
-## 15.5 Indexes
+## 11.5 Indexes
 
 | Index | Purpose |
 |---|---|
@@ -139,10 +139,10 @@ The payment attempt for an order, as reported by the payment gateway.
 | `order_items(product_id)` | A seller's order items and the seller reports, which join through `products` |
 | `payments(provider_order_id)` UNIQUE | Matching an incoming webhook to its payment record |
 
-## 15.6 Notes on Key Design Choices
+## 11.6 Notes on Key Design Choices
 
 - **`price_at_purchase_paise` on `order_items`, not just a reference to `products.price_paise`** — prices change over time; an order must reflect what the customer actually paid, not the product's current price.
-- **`fulfilment_status` on `order_items` rather than `orders`** — since one order can span multiple sellers (see ADR-002 in section 13.3, [13-ARCHITECTURE-DIAGRAM.md](13-ARCHITECTURE-DIAGRAM.md)), each seller updates only their own items' status.
+- **`fulfilment_status` on `order_items` rather than `orders`** — since one order can span multiple sellers (see ADR-002 in section 9.3, [09-ARCHITECTURE-DIAGRAM.md](09-ARCHITECTURE-DIAGRAM.md)), each seller updates only their own items' status.
 - **`attributes` as `JSONB` on `products`** — avoids an EAV (entity-attribute-value) table structure, which would complicate every product query with extra joins for a feature that's read far more often than it's queried/filtered on.
 - **Money stored as integer paise (`price_paise`), not decimal/float** — avoids floating-point rounding issues in financial calculations.
-- **Products are deactivated (`is_active = false`), not deleted** — `order_items` references `products`, so deleting a product row would either fail or erase order history. `DELETE /products/:id` (section 10.5) therefore only hides the product from the catalogue.
+- **Products are deactivated (`is_active = false`), not deleted** — `order_items` references `products`, so deleting a product row would either fail or erase order history. `DELETE /products/:id` (section 6.5) therefore only hides the product from the catalogue.

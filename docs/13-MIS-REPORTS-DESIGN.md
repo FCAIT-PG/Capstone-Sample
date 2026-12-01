@@ -1,10 +1,10 @@
-# 17. MIS Reports Design
+# 13. MIS Reports Design
 
 Management Information System (MIS) reports turn the data stored by the application into summaries that help administrators and sellers make decisions. This section describes the design of each report: its purpose, inputs, source data, layout, and output.
 
 > **Sample document.** The figures shown in the sample layouts are illustrative.
 
-## 17.1 Report Catalogue
+## 13.1 Report Catalogue
 
 | ID | Report | Main user | Purpose |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Management Information System (MIS) reports turn the data stored by the applicat
 | R4 | Order Status | Admin | See how many orders are in each state and spot stuck orders |
 | R5 | Payment Reconciliation | Admin | Check that payments and orders agree |
 
-## 17.2 Common Design Standards
+## 13.2 Common Design Standards
 
 | Aspect | Standard |
 |---|---|
@@ -26,7 +26,7 @@ Management Information System (MIS) reports turn the data stored by the applicat
 | Generation | Produced on demand by a database query; no separate data warehouse is needed at this scale. |
 | Footer | Each report shows the filters used and the date and time it was generated. |
 
-## 17.3 R1: Sales Summary Report
+## 13.3 R1: Sales Summary Report
 
 | Item | Design |
 |---|---|
@@ -63,7 +63,7 @@ GROUP BY day
 ORDER BY day;
 ```
 
-## 17.4 R2: Seller Performance Report
+## 13.4 R2: Seller Performance Report
 
 | Item | Design |
 |---|---|
@@ -86,7 +86,7 @@ ORDER BY day;
 
 *Fulfilment rate = items delivered divided by items sold in the period. Average days to ship = the average of `order_items.shipped_at` minus `orders.created_at` for items shipped in the period.*
 
-## 17.5 R3: Inventory and Low Stock Report
+## 13.5 R3: Inventory and Low Stock Report
 
 | Item | Design |
 |---|---|
@@ -107,9 +107,9 @@ ORDER BY day;
 | Masala Tea 250g | SpiceRoute Foods | Grocery | 9 | Low |
 | Non-Stick Frying Pan 28cm | HomeNest | Home & Kitchen | 40 | OK |
 
-*Only active products are included (deleted products are excluded, section 15.6). Status is Out of stock at 0, Low at or below the threshold, and OK above it. The Low Stock card on the admin dashboard links to this report.*
+*Only active products are included (deleted products are excluded, section 11.6). Status is Out of stock at 0, Low at or below the threshold, and OK above it. The Low Stock card on the admin dashboard links to this report.*
 
-## 17.6 R4: Order Status Report
+## 13.6 R4: Order Status Report
 
 | Item | Design |
 |---|---|
@@ -132,7 +132,7 @@ ORDER BY day;
 
 *Completed and Confirmed together match the 178 orders and Rs. 244,280 shown in the Sales Summary sample (R1).*
 
-## 17.7 R5: Payment Reconciliation Report
+## 13.7 R5: Payment Reconciliation Report
 
 | Item | Design |
 |---|---|

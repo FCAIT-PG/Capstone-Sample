@@ -1,6 +1,6 @@
-# 16. GUI Design (Mock Screens)
+# 12. GUI Design (Mock Screens)
 
-## 16.1 Design Approach
+## 12.1 Design Approach
 
 The mock screens below are low-detail wireframes of the main screens of each role. They show layout, content, and behaviour rather than final visual styling. The interface follows these principles:
 
@@ -10,7 +10,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 - **Designed states:** screens show how they look when data is missing, invalid, or unavailable, not only the "happy path".
 - **Responsive:** the layouts reflow on smaller screens; the product grid shows fewer columns on a phone.
 
-## 16.2 Screen Map
+## 12.2 Screen Map
 
 | # | Screen | Users |
 |---|---|---|
@@ -21,7 +21,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 | 16.7 | Seller orders | Seller |
 | 16.8 | Admin dashboard | Admin |
 
-## 16.3 Login
+## 12.3 Login
 
 ![Login](screens/01-login.png)
 
@@ -43,7 +43,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 **Related endpoints:** `POST /auth/login`, `POST /auth/register`
 
-## 16.4 Product Listing
+## 12.4 Product Listing
 
 ![Product Listing](screens/02-product-listing.png)
 
@@ -66,7 +66,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 **Related endpoints:** `GET /products`, `POST /cart/items`
 
-## 16.5 Cart and Checkout
+## 12.5 Cart and Checkout
 
 ![Cart and Checkout](screens/03-cart-checkout.png)
 
@@ -77,7 +77,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 **Main elements**
 
 - Cart items grouped by seller with quantity controls and a Remove link
-- Order summary with subtotal, shipping, estimated tax, and total (shipping and tax are always free and zero in this version, section 6.3, so the total equals the subtotal)
+- Order summary with subtotal, shipping, estimated tax, and total (shipping and tax are always free and zero in this version, section 2.3, so the total equals the subtotal)
 - Place Order & Pay button
 - Note that stock is reserved for 15 minutes after the order is placed
 
@@ -89,7 +89,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 **Related endpoints:** `GET /cart`, `PATCH /cart/items/:id`, `DELETE /cart/items/:id`, `POST /orders`
 
-## 16.6 Add Product
+## 12.6 Add Product
 
 ![Add Product](screens/04-seller-add-product.png)
 
@@ -111,7 +111,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 **Related endpoints:** `POST /products/suggest-category`, `POST /products`
 
-## 16.7 Seller Orders
+## 12.7 Seller Orders
 
 ![Seller Orders](screens/05-seller-orders.png)
 
@@ -133,7 +133,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 **Related endpoints:** `GET /seller/order-items`, `PATCH /orders/:id/items/:itemId`
 
-## 16.8 Admin Dashboard
+## 12.8 Admin Dashboard
 
 ![Admin Dashboard](screens/06-admin-dashboard.png)
 
@@ -145,7 +145,7 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 - Summary cards: orders today, revenue today, pending seller approvals, and low-stock products
 - Table of pending sellers with Approve and Reject buttons
-- Link to the MIS reports (section 17)
+- Link to the MIS reports (section 13)
 - Recent activity list
 
 **States and validation**

@@ -1,14 +1,14 @@
-# 9. Feasibility Study
+# 5. Feasibility Study
 
 A feasibility study checks whether the project can realistically be completed and whether it is worth building. ShopSphere was assessed on five dimensions.
 
-## 9.1 Technical Feasibility
+## 5.1 Technical Feasibility
 
 The system uses mainstream, well-documented technologies (React, Node.js, Express, PostgreSQL), all of which the team already knew or could learn from freely available material. TypeScript is used on both the frontend and the backend, which reduces the learning load for a small team. Payment processing is delegated to an established payment gateway rather than built from scratch, and the machine learning component uses a lightweight model (TF-IDF with logistic regression) that trains in seconds on an ordinary laptop. No specialised hardware is needed.
 
 **Conclusion:** technically feasible.
 
-## 9.2 Economic Feasibility
+## 5.2 Economic Feasibility
 
 | Item | Cost during development |
 |---|---|
@@ -22,7 +22,7 @@ The development cost is essentially the team's time. For a real deployment, cost
 
 **Conclusion:** economically feasible for a capstone project, and commercially plausible if taken to production.
 
-## 9.3 Operational Feasibility
+## 5.3 Operational Feasibility
 
 - The interfaces follow familiar e-commerce conventions, so customers need no training.
 - Sellers manage their own listings and orders through simple forms and tables.
@@ -31,7 +31,7 @@ The development cost is essentially the team's time. For a real deployment, cost
 
 **Conclusion:** operationally feasible; users can adopt the system with minimal effort.
 
-## 9.4 Schedule Feasibility
+## 5.4 Schedule Feasibility
 
 | Weeks | Phase | Main activities |
 |---|---|---|
@@ -45,7 +45,7 @@ The development cost is essentially the team's time. For a real deployment, cost
 
 **Conclusion:** the scope fits within the available time, with one buffer week for slippage.
 
-## 9.5 Legal and Ethical Feasibility
+## 5.5 Legal and Ethical Feasibility
 
 - The application never stores card details; payments are handled entirely by the payment gateway.
 - The dataset used to train the model contains only public product text and no personal data. Its licence permits this use.
@@ -53,7 +53,7 @@ The development cost is essentially the team's time. For a real deployment, cost
 
 **Conclusion:** no legal or ethical obstacles were identified.
 
-## 9.6 Risks and Mitigation
+## 5.6 Risks and Mitigation
 
 | Risk | Likelihood | Mitigation |
 |---|---|---|
@@ -63,6 +63,6 @@ The development cost is essentially the team's time. For a real deployment, cost
 | Team member unavailable | Medium | Keep documentation current and use small, regular commits so work can be picked up by others |
 | Free hosting limits are exceeded | Low | The demonstration load is small; the architecture can move to paid tiers without code changes |
 
-## 9.7 Overall Conclusion
+## 5.7 Overall Conclusion
 
 The project is technically, economically, operationally, and legally feasible, and can be completed in the planned schedule.

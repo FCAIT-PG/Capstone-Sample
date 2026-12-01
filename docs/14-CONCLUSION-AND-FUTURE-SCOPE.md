@@ -1,31 +1,31 @@
-# 18. Conclusion and Future Scope
+# 14. Conclusion and Future Scope
 
-## 18.1 Summary
+## 14.1 Summary
 
 ShopSphere demonstrates how a small team can build a working multi-vendor marketplace in one semester. Customers can shop from several sellers in a single checkout, sellers can manage their own products and orders, and administrators can approve sellers and monitor the platform through management reports. A small machine learning feature suggests product categories to sellers, showing how a simple model can be trained offline and embedded in an ordinary web application without adding operational complexity.
 
-The design decisions in section 13.3, in particular the single backend, stock reservation inside a database transaction, and in-process model inference, were all made to keep the system correct, simple to run, and appropriate to the project's size.
+The design decisions in section 9.3, in particular the single backend, stock reservation inside a database transaction, and in-process model inference, were all made to keep the system correct, simple to run, and appropriate to the project's size.
 
-## 18.2 Objectives Achieved
+## 14.2 Objectives Achieved
 
-| Objective (section 6.2) | Outcome | Where it is described |
+| Objective (section 2.2) | Outcome | Where it is described |
 |---|---|---|
-| 1. Secure registration and login with role-based access | Achieved | Sections 10.3, 11.5, 12 |
-| 2. Sellers manage their own product listings | Achieved | Section 10.5 |
-| 3. Customers browse, search, and filter products | Achieved | Section 10.5 |
-| 4. Single cart and unified multi-seller checkout with online payment | Achieved | Sections 10.6 to 10.8 |
-| 5. Prevent overselling through stock reservation | Achieved | ADR-003 in section 13.3 |
-| 6. Per-item fulfilment tracking by sellers and customers | Achieved | Section 10.7 |
-| 7. Seller approval, order oversight, and MIS reports for administrators | Achieved | Sections 10.4, 10.9, 17 |
-| 8. Category suggestion using machine learning | Achieved | Section 10.10 |
+| 1. Secure registration and login with role-based access | Achieved | Sections 6.3, 7.1, 8 |
+| 2. Sellers manage their own product listings | Achieved | Section 6.5 |
+| 3. Customers browse, search, and filter products | Achieved | Section 6.5 |
+| 4. Single cart and unified multi-seller checkout with online payment | Achieved | Sections 6.6 to 6.8 |
+| 5. Prevent overselling through stock reservation | Achieved | ADR-003 in section 9.3 |
+| 6. Per-item fulfilment tracking by sellers and customers | Achieved | Section 6.7 |
+| 7. Seller approval, order oversight, and MIS reports for administrators | Achieved | Sections 6.4, 6.5, 13 |
+| 8. Category suggestion using machine learning | Achieved | Section 6.10 |
 
-## 18.3 Testing and Quality Assurance
+## 14.3 Testing and Quality Assurance
 
-### 18.3.1 Testing Approach
+### 14.3.1 Testing Approach
 
 Testing is split between the backend (where the business logic lives) and light frontend testing of critical flows. Given the project timeline, effort was concentrated on the backend and on the parts of the system where a bug has real consequences — payment, stock, and order flows — rather than spread evenly across every route.
 
-### 18.3.2 Backend Testing
+### 14.3.2 Backend Testing
 
 | Type | Tool | Coverage focus |
 |---|---|---|
@@ -40,15 +40,15 @@ Example test scenarios covered:
 - The Razorpay webhook handler rejects payloads with an invalid signature.
 - `POST /products/suggest-category` returns `400` when the title is missing and flags `low_confidence` when the top confidence is below 0.5.
 
-### 18.3.3 Model Evaluation
+### 14.3.3 Model Evaluation
 
-Software tests (above) check that the code works. How *good* the category predictions are is a separate question, covered by model evaluation (accuracy, macro-F1, top-3 accuracy, baseline comparison, error analysis) in section 10.10.5.
+Software tests (above) check that the code works. How *good* the category predictions are is a separate question, covered by model evaluation (accuracy, macro-F1, top-3 accuracy, baseline comparison, error analysis) in section 6.10.5.
 
-### 18.3.4 Frontend Testing
+### 14.3.4 Frontend Testing
 
-Manual test pass on the three core flows (customer checkout, seller product management, admin seller approval) before each milestone submission, using a fixed checklist rather than automated E2E tests — automated E2E (e.g. Playwright) was considered but scoped out given the project timeline (see section 18.4).
+Manual test pass on the three core flows (customer checkout, seller product management, admin seller approval) before each milestone submission, using a fixed checklist rather than automated E2E tests — automated E2E (e.g. Playwright) was considered but scoped out given the project timeline (see section 14.4).
 
-### 18.3.5 Running Tests
+### 14.3.5 Running Tests
 
 ```bash
 cd backend
@@ -56,7 +56,7 @@ npm test              # unit + integration
 npm run test:coverage # generates coverage report
 ```
 
-### 18.3.6 Coverage Snapshot
+### 14.3.6 Coverage Snapshot
 
 | Module | Coverage |
 |---|---|
@@ -68,18 +68,18 @@ npm run test:coverage # generates coverage report
 
 CI runs the backend test suite on every push via GitHub Actions (`.github/workflows/test.yml`).
 
-## 18.4 Limitations
+## 14.4 Limitations
 
 - **No rate limiting** on auth endpoints — vulnerable to brute-force login attempts in a real deployment.
-- **No automated end-to-end tests** for the frontend; testing relies on a manual checklist (see section 18.3).
+- **No automated end-to-end tests** for the frontend; testing relies on a manual checklist (see section 14.3).
 - **Single payment provider** (Razorpay) — no fallback if the provider is unavailable.
 - **No search relevance ranking** — product search is a simple `ILIKE` match on title/category, not a ranked full-text or fuzzy search.
-- **Category suggestion model is limited:** it is a keyword-based text classifier trained on 8 categories in English only. It ignores product images, cannot suggest a category it was not trained on, and is weaker on very short titles (see section 10.10.5).
+- **Category suggestion model is limited:** it is a keyword-based text classifier trained on 8 categories in English only. It ignores product images, cannot suggest a category it was not trained on, and is weaker on very short titles (see section 6.10.5).
 - **No coupon/discount engine** — pricing is fixed per product with no promotional pricing support.
 - **Review/rating system is out of scope** for this version — product pages do not currently support customer reviews.
 - **Single-instance deployment** — the backend is not horizontally scaled, and the JWT-based auth design (stateless) was chosen partly in anticipation of that need rather than because it's exercised today.
 
-## 18.5 Future Scope
+## 14.5 Future Scope
 
 - Add Redis-backed rate limiting on auth and checkout endpoints.
 - Introduce Playwright-based E2E tests for the three core user flows.
@@ -88,7 +88,7 @@ CI runs the backend test suite on every push via GitHub Actions (`.github/workfl
 - Use seller corrections of the suggested category as feedback to retrain and improve the model.
 - Add email notifications for order status changes (currently orders update silently in the UI only).
 
-## 18.6 Key Learnings
+## 14.6 Key Learnings
 
 - Writing down the reasoning behind each design decision made later changes easier, because the trade-offs were already recorded.
 - Money, stock, and payment status are the parts of an e-commerce system where bugs cost the most, so they received the most careful design and testing.

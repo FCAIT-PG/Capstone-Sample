@@ -1,5 +1,5 @@
 // Category suggestion — loads the exported model once at startup and scores text in-process.
-// Stubbed for documentation-sample purposes. See section 10.10 in docs/10-MODULES-OF-THE-SYSTEM.md.
+// Stubbed for documentation-sample purposes. See section 6.10 in docs/06-MODULES-OF-THE-SYSTEM.md.
 //
 // Real implementation steps:
 //   1. Load category_model.json once (vocabulary, idf, coefficients, intercepts, categories)

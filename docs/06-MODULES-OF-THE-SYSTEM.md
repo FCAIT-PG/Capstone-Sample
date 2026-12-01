@@ -1,6 +1,6 @@
-# 10. Modules of the System
+# 6. Modules of the System
 
-## 10.1 Module Overview
+## 6.1 Module Overview
 
 ShopSphere is divided into eight modules. Each module groups related functions, API endpoints, and database tables.
 
@@ -15,7 +15,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 | 10.9 | Reporting (MIS) | Admin, Seller | Reads from several tables |
 | 10.10 | Category Suggestion (machine learning) | Seller | None (model file) |
 
-## 10.2 API Conventions
+## 6.2 API Conventions
 
 - **Base URL:** `http://localhost:5000/api/v1`
 - **Authentication:** `Authorization: Bearer <access_token>` on every endpoint except those marked *Public*.
@@ -26,7 +26,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 { "error": { "code": "INSUFFICIENT_STOCK", "message": "Only 2 units of this item are in stock" } }
 ```
 
-## 10.3 Authentication and Authorization Module
+## 6.3 Authentication and Authorization Module
 
 **Purpose:** register users, verify their identity, and make sure each user can only reach what their role allows.
 
@@ -36,8 +36,8 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 
 **Key functions**
 
-- Register as a customer or as a seller (a seller registration also includes a `store_name` and creates the store in the *pending* state, section 10.4)
-- Log in and receive a short-lived access token plus a refresh token (sent as an httpOnly cookie, section 11.5.1)
+- Register as a customer or as a seller (a seller registration also includes a `store_name` and creates the store in the *pending* state, section 6.4)
+- Log in and receive a short-lived access token plus a refresh token (sent as an httpOnly cookie, section 7.5.1)
 - Refresh an expired access token without logging in again
 - Enforce role-based access on every protected endpoint
 
@@ -47,7 +47,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 | POST | `/auth/login` | Returns an access token and sets the refresh-token cookie | Public |
 | POST | `/auth/refresh` | Exchange the refresh-token cookie for a new access token | Public |
 
-## 10.4 Seller Management Module
+## 6.4 Seller Management Module
 
 **Purpose:** control which sellers may list products on the platform.
 
@@ -57,7 +57,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 
 **Key functions**
 
-- A seller registers a store through `POST /auth/register` (section 10.3) and starts in the *pending* state
+- A seller registers a store through `POST /auth/register` (section 6.3) and starts in the *pending* state
 - The administrator lists pending sellers
 - The administrator approves or rejects each seller; only approved sellers can list products
 
@@ -66,7 +66,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 | GET | `/admin/sellers/pending` | List sellers awaiting approval | Admin |
 | PATCH | `/admin/sellers/:id/approve` | Approve or reject a seller | Admin |
 
-## 10.5 Product Management Module
+## 6.5 Product Management Module
 
 **Purpose:** maintain the product catalogue and let customers find products.
 
@@ -78,7 +78,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 
 - List products with category and price filters, keyword search, and pagination
 - Show product details
-- Create, update, and delete products (a seller can only change their own products; deleting a product deactivates it so past orders stay intact, section 15.6)
+- Create, update, and delete products (a seller can only change their own products; deleting a product deactivates it so past orders stay intact, section 11.6)
 
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
@@ -88,7 +88,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 | PUT | `/products/:id` | Update a product | Seller (owner only) |
 | DELETE | `/products/:id` | Delete (deactivate) a product | Seller (owner only) |
 
-## 10.6 Cart Module
+## 6.6 Cart Module
 
 **Purpose:** hold the items a customer intends to buy, from any number of sellers, before checkout.
 
@@ -109,7 +109,7 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 | PATCH | `/cart/items/:id` | Change the quantity of a cart item | Customer |
 | DELETE | `/cart/items/:id` | Remove an item from the cart | Customer |
 
-## 10.7 Order Management Module
+## 6.7 Order Management Module
 
 **Purpose:** turn a cart into an order, protect stock, and track fulfilment per item.
 
@@ -157,7 +157,7 @@ Authorization: Bearer <token>
 }
 ```
 
-## 10.8 Payment Module
+## 6.8 Payment Module
 
 **Purpose:** collect payment through the payment gateway and confirm orders only on verified payment.
 
@@ -175,9 +175,9 @@ Authorization: Bearer <token>
 |---|---|---|---|
 | POST | `/payments/webhook` | Gateway webhook that confirms or fails a payment | Signature-verified (not user login) |
 
-## 10.9 Reporting (MIS) Module
+## 6.9 Reporting (MIS) Module
 
-**Purpose:** give administrators and sellers summarised information for decision making; the report designs are in section 17.
+**Purpose:** give administrators and sellers summarised information for decision making; the report designs are in section 13.
 
 **Users:** Admin, Seller
 
@@ -199,7 +199,7 @@ Authorization: Bearer <token>
 | GET | `/seller/reports/sales` | Sales of the seller's own store | Seller |
 | GET | `/seller/reports/inventory` | Stock of the seller's own products | Seller |
 
-## 10.10 Category Suggestion Module (Machine Learning)
+## 6.10 Category Suggestion Module (Machine Learning)
 
 **Purpose:** suggest the most likely categories for a new product from its title and description, so sellers can list products faster and the catalogue stays consistently organised.
 
@@ -236,7 +236,7 @@ When the top confidence is below 0.5, `low_confidence` is `true` and the interfa
 
 > **Sample document note:** the dataset details and metric values in this module are **illustrative**, not results from a real training run. Students must report their own real numbers.
 
-### 10.10.1 Overview
+### 6.10.1 Overview
 
 ShopSphere includes one ML feature: **automatic category suggestion for sellers**. When a seller types a product title and short description while creating a listing, the system suggests the three most likely categories with a confidence score. The seller confirms or changes the choice, so the model only ever *suggests*; it never assigns a category on its own.
 
@@ -252,11 +252,11 @@ ShopSphere includes one ML feature: **automatic category suggestion for sellers*
 | Trained model file | [`ml/models/category_model.json`](../ml/models/category_model.json) (about 1 MB, committed), copied to `backend/src/ml/` on export |
 | Served by | The Express backend, endpoint `POST /products/suggest-category` (see the endpoint table above) |
 
-The end-to-end pipeline is drawn in section 13.2 ([`13-ARCHITECTURE-DIAGRAM.md`](13-ARCHITECTURE-DIAGRAM.md)).
+The end-to-end pipeline is drawn in section 9.2 ([`09-ARCHITECTURE-DIAGRAM.md`](09-ARCHITECTURE-DIAGRAM.md)).
 
 ---
 
-### 10.10.2 Dataset
+### 6.10.2 Dataset
 
 | Item | Detail |
 |---|---|
@@ -279,7 +279,7 @@ Only a small sample (`ml/data/sample.csv`, a few dozen rows) is committed. The f
 
 ---
 
-### 10.10.3 Model Choice and Justification
+### 6.10.3 Model Choice and Justification
 
 **Chosen: TF-IDF (word 1 to 2-grams) + multinomial logistic regression.**
 
@@ -292,13 +292,13 @@ Only a small sample (`ml/data/sample.csv`, a few dozen rows) is committed. The f
 | Fine-tuned DistilBERT | Considered, not trained | Likely a few points more accurate, but a much larger model, slower inference, and extra infrastructure for a task where product titles are short and keyword-driven |
 | Zero-shot LLM API | Considered, not used | Adds cost, latency, and an external dependency to every listing, and cannot be tested offline |
 
-**The deciding factor was deployment.** The backend is a Node.js monolith (ADR-001 in section 13.3 ([`13-ARCHITECTURE-DIAGRAM.md`](13-ARCHITECTURE-DIAGRAM.md))). Because logistic regression is just a vocabulary, IDF values, and a weight matrix, we export those to a JSON file and compute predictions in plain TypeScript. This keeps the system a single deployable service, with no Python runtime or separate ML service in production.
+**The deciding factor was deployment.** The backend is a Node.js monolith (ADR-001 in section 9.3 ([`09-ARCHITECTURE-DIAGRAM.md`](09-ARCHITECTURE-DIAGRAM.md))). Because logistic regression is just a vocabulary, IDF values, and a weight matrix, we export those to a JSON file and compute predictions in plain TypeScript. This keeps the system a single deployable service, with no Python runtime or separate ML service in production.
 
-**Trade-off accepted:** a TF-IDF model cannot understand word meaning or context, and it ignores product images. See section 18.4 ([`18-CONCLUSION-AND-FUTURE-SCOPE.md`](18-CONCLUSION-AND-FUTURE-SCOPE.md)).
+**Trade-off accepted:** a TF-IDF model cannot understand word meaning or context, and it ignores product images. See section 14.4 ([`14-CONCLUSION-AND-FUTURE-SCOPE.md`](14-CONCLUSION-AND-FUTURE-SCOPE.md)).
 
 ---
 
-### 10.10.4 Training Setup
+### 6.10.4 Training Setup
 
 | Item | Detail |
 |---|---|
@@ -319,7 +319,7 @@ python src/export_model.py   # writes models/category_model.json and copies it t
 
 ---
 
-### 10.10.5 Evaluation
+### 6.10.5 Evaluation
 
 All figures below are **illustrative sample values**.
 
@@ -353,18 +353,18 @@ All figures below are **illustrative sample values**.
 
 ---
 
-### 10.10.6 Reproducibility
+### 6.10.6 Reproducibility
 
 - Library versions are pinned in `ml/requirements.txt` (scikit-learn, pandas, numpy).
 - All random seeds are fixed (42), so rerunning `train.py` reproduces the same metrics.
 - `notebooks/01-exploration.ipynb` runs top to bottom without edits and shows the class distribution, text length statistics, and the confusion matrix.
 - `models/metrics.json` stores the exact figures reported in this document.
-- **Python and TypeScript parity test:** because training happens in Python but inference runs in Node, a backend Jest test checks that the TypeScript predictions match the Python model's top-1 prediction on 200 held-out listings. This guards against the two tokenizers drifting apart. See section 18.3 ([`18-CONCLUSION-AND-FUTURE-SCOPE.md`](18-CONCLUSION-AND-FUTURE-SCOPE.md)).
+- **Python and TypeScript parity test:** because training happens in Python but inference runs in Node, a backend Jest test checks that the TypeScript predictions match the Python model's top-1 prediction on 200 held-out listings. This guards against the two tokenizers drifting apart. See section 14.3 ([`14-CONCLUSION-AND-FUTURE-SCOPE.md`](14-CONCLUSION-AND-FUTURE-SCOPE.md)).
 
 ---
 
-### 10.10.7 Integration and Notes
+### 6.10.7 Integration and Notes
 
 - The export step copies the model into `backend/src/ml/`, so the backend deploys on its own without the `ml/` folder. The backend loads `category_model.json` **once at startup**; a prediction takes a few milliseconds.
-- Input is validated before it reaches the model: title required, text capped at 1,000 characters (see section 11.5 ([`11-FEATURES-OF-THE-SYSTEM.md`](11-FEATURES-OF-THE-SYSTEM.md))).
-- Seller choices are **not** logged for retraining in this version. Using them as feedback to improve the model is listed as future work in section 18.5 ([`18-CONCLUSION-AND-FUTURE-SCOPE.md`](18-CONCLUSION-AND-FUTURE-SCOPE.md)).
+- Input is validated before it reaches the model: title required, text capped at 1,000 characters (see section 7.5 ([`07-FEATURES-OF-THE-SYSTEM.md`](07-FEATURES-OF-THE-SYSTEM.md))).
+- Seller choices are **not** logged for retraining in this version. Using them as feedback to improve the model is listed as future work in section 14.5 ([`14-CONCLUSION-AND-FUTURE-SCOPE.md`](14-CONCLUSION-AND-FUTURE-SCOPE.md)).

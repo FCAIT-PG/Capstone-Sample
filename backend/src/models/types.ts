@@ -1,10 +1,10 @@
 // Core domain types shared by the controllers and data-access code.
-// The class diagram in section 14.1 (docs/14-UML-DIAGRAMS.md) is drawn from this file.
+// The class diagram in section 10.1 (docs/10-UML-DIAGRAMS.md) is drawn from this file.
 //
 // Links between aggregates are held as ids (e.g. Product.sellerId); children that only
 // exist inside their parent are held as arrays (Order.items, Cart.items).
 // Field names are camelCase here; database columns and API JSON use snake_case
-// (sections 15.3 and 10), and the data-access layer maps between the two.
+// (sections 11.3 and 6), and the data-access layer maps between the two.
 
 export enum Role {
   Customer = 'customer',
@@ -122,7 +122,7 @@ export interface Payment {
   confirmedAt?: Date;
 }
 
-// Not stored: produced by the category model for each suggest-category request (section 10.10).
+// Not stored: produced by the category model for each suggest-category request (section 6.10).
 export interface CategorySuggestion {
   category: Category;
   confidence: number;

@@ -16,7 +16,7 @@ This repository is a **sample capstone submission** demonstrating the required d
 | ML (offline training) | Python, scikit-learn |
 | Deployment | Render (backend + DB), Vercel (web frontend) |
 
-See [`docs/08-TOOLS-AND-TECHNOLOGY.md`](docs/08-TOOLS-AND-TECHNOLOGY.md) for the full stack justification.
+See [`docs/04-TOOLS-AND-TECHNOLOGY.md`](docs/04-TOOLS-AND-TECHNOLOGY.md) for the full stack justification.
 
 ## Repository Structure
 
@@ -24,20 +24,20 @@ See [`docs/08-TOOLS-AND-TECHNOLOGY.md`](docs/08-TOOLS-AND-TECHNOLOGY.md) for the
 shopsphere/
 ├── README.md
 ├── docs/
-│   ├── 05-INTRODUCTION.md
-│   ├── 06-PROJECT-DEFINITION.md
-│   ├── 07-PROJECT-PROFILE.md
-│   ├── 08-TOOLS-AND-TECHNOLOGY.md
-│   ├── 09-FEASIBILITY-STUDY.md
-│   ├── 10-MODULES-OF-THE-SYSTEM.md
-│   ├── 11-FEATURES-OF-THE-SYSTEM.md
-│   ├── 12-USERS-OF-THE-SYSTEM.md
-│   ├── 13-ARCHITECTURE-DIAGRAM.md
-│   ├── 14-UML-DIAGRAMS.md
-│   ├── 15-DATABASE-DESIGN.md
-│   ├── 16-GUI-DESIGN.md
-│   ├── 17-MIS-REPORTS-DESIGN.md
-│   ├── 18-CONCLUSION-AND-FUTURE-SCOPE.md
+│   ├── 01-INTRODUCTION.md
+│   ├── 02-PROJECT-DEFINITION.md
+│   ├── 03-PROJECT-PROFILE.md
+│   ├── 04-TOOLS-AND-TECHNOLOGY.md
+│   ├── 05-FEASIBILITY-STUDY.md
+│   ├── 06-MODULES-OF-THE-SYSTEM.md
+│   ├── 07-FEATURES-OF-THE-SYSTEM.md
+│   ├── 08-USERS-OF-THE-SYSTEM.md
+│   ├── 09-ARCHITECTURE-DIAGRAM.md
+│   ├── 10-UML-DIAGRAMS.md
+│   ├── 11-DATABASE-DESIGN.md
+│   ├── 12-GUI-DESIGN.md
+│   ├── 13-MIS-REPORTS-DESIGN.md
+│   ├── 14-CONCLUSION-AND-FUTURE-SCOPE.md
 │   ├── openapi.yaml
 │   ├── diagrams/
 │   │   └── (diagram images)
@@ -73,7 +73,7 @@ shopsphere/
 
 This project has a web client only, so there is no `frontend/mobile/` folder.
 
-The documents in `docs/` are numbered by their section in the final project report. Sections 1 to 4 (title page, college certificate, acknowledgement, and index) are provided by the project guide and are not written in the repository. Once the guide approves the project, the signed certificate is committed as `docs/Certificate.pdf`.
+The documents in `docs/` are numbered 01 to 14, in the order they appear in the final project report. The title page, college certificate, acknowledgement, and index are provided by the project guide and are not written in the repository. Once the guide approves the project, the signed certificate is committed as `docs/Certificate.pdf`.
 
 ## Getting Started
 
@@ -103,25 +103,25 @@ python src/train.py
 python src/export_model.py
 ```
 
-See section 10.10 of [`docs/10-MODULES-OF-THE-SYSTEM.md`](docs/10-MODULES-OF-THE-SYSTEM.md) for details.
+See section 6.10 of [`docs/06-MODULES-OF-THE-SYSTEM.md`](docs/06-MODULES-OF-THE-SYSTEM.md) for details.
 
 ## Documentation Index
 
 | Section | Document | Covers |
 |---|---|---|
-| 5 | [Introduction](docs/05-INTRODUCTION.md) | Background, purpose, overview |
-| 6 | [Project Definition](docs/06-PROJECT-DEFINITION.md) | Problem statement, objectives, scope |
-| 7 | [Project Profile](docs/07-PROJECT-PROFILE.md) | Key project facts at a glance |
-| 8 | [Tools and Technology](docs/08-TOOLS-AND-TECHNOLOGY.md) | Stack with justification, tools, deployment |
-| 9 | [Feasibility Study](docs/09-FEASIBILITY-STUDY.md) | Technical, economic, operational, schedule, legal |
-| 10 | [Modules of the System](docs/10-MODULES-OF-THE-SYSTEM.md) | Modules, API endpoints, ML module |
-| 11 | [Features of the System](docs/11-FEATURES-OF-THE-SYSTEM.md) | Features by role, security features |
-| 12 | [Users of the System](docs/12-USERS-OF-THE-SYSTEM.md) | Roles and permissions |
-| 13 | [Architecture Diagram](docs/13-ARCHITECTURE-DIAGRAM.md) | Architecture, ML pipeline, design decisions |
-| 14 | [UML Diagrams](docs/14-UML-DIAGRAMS.md) | Class, use case, sequence, activity |
-| 15 | [Database Design](docs/15-DATABASE-DESIGN.md) | ER diagram and data dictionary |
-| 16 | [GUI Design](docs/16-GUI-DESIGN.md) | Mock screens |
-| 17 | [MIS Reports Design](docs/17-MIS-REPORTS-DESIGN.md) | Management report designs |
-| 18 | [Conclusion and Future Scope](docs/18-CONCLUSION-AND-FUTURE-SCOPE.md) | Summary, testing, limitations, future scope |
+| 1 | [Introduction](docs/01-INTRODUCTION.md) | Background, purpose, overview |
+| 2 | [Project Definition](docs/02-PROJECT-DEFINITION.md) | Problem statement, objectives, scope |
+| 3 | [Project Profile](docs/03-PROJECT-PROFILE.md) | Key project facts at a glance |
+| 4 | [Tools and Technology](docs/04-TOOLS-AND-TECHNOLOGY.md) | Stack with justification, tools, deployment |
+| 5 | [Feasibility Study](docs/05-FEASIBILITY-STUDY.md) | Technical, economic, operational, schedule, legal |
+| 6 | [Modules of the System](docs/06-MODULES-OF-THE-SYSTEM.md) | Modules, API endpoints, ML module |
+| 7 | [Features of the System](docs/07-FEATURES-OF-THE-SYSTEM.md) | Features by role, security features |
+| 8 | [Users of the System](docs/08-USERS-OF-THE-SYSTEM.md) | Roles and permissions |
+| 9 | [Architecture Diagram](docs/09-ARCHITECTURE-DIAGRAM.md) | Architecture, ML pipeline, design decisions |
+| 10 | [UML Diagrams](docs/10-UML-DIAGRAMS.md) | Class, use case, sequence, activity |
+| 11 | [Database Design](docs/11-DATABASE-DESIGN.md) | ER diagram and data dictionary |
+| 12 | [GUI Design](docs/12-GUI-DESIGN.md) | Mock screens |
+| 13 | [MIS Reports Design](docs/13-MIS-REPORTS-DESIGN.md) | Management report designs |
+| 14 | [Conclusion and Future Scope](docs/14-CONCLUSION-AND-FUTURE-SCOPE.md) | Summary, testing, limitations, future scope |
 
 The API specification is in [`docs/openapi.yaml`](docs/openapi.yaml).

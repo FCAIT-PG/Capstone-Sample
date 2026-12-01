@@ -1,4 +1,4 @@
-# 7. Project Profile
+# 3. Project Profile
 
 > **Sample document.** Names, dates, and institution details below are placeholders. Replace them with your own.
 
@@ -14,7 +14,7 @@
 | **Department** | [Department name] |
 | **Institution** | [Institution name] |
 | **Academic year** | [Year] |
-| **Project duration** | 14 weeks (see section 9.4) |
+| **Project duration** | 14 weeks (see section 5.4) |
 | **Front end** | React, TypeScript, Tailwind CSS |
 | **Back end** | Node.js, Express, TypeScript |
 | **Database** | PostgreSQL |
