@@ -14,12 +14,12 @@ The mock screens below are low-detail wireframes of the main screens of each rol
 
 | # | Screen | Users |
 |---|---|---|
-| 16.3 | Login | All |
-| 16.4 | Product listing | Guest, Customer |
-| 16.5 | Cart and checkout | Customer |
-| 16.6 | Add product | Seller |
-| 16.7 | Seller orders | Seller |
-| 16.8 | Admin dashboard | Admin |
+| 12.3 | Login | All |
+| 12.4 | Product listing | Guest, Customer |
+| 12.5 | Cart and checkout | Customer |
+| 12.6 | Add product | Seller |
+| 12.7 | Seller orders | Seller |
+| 12.8 | Admin dashboard | Admin |
 
 ## 12.3 Login
 

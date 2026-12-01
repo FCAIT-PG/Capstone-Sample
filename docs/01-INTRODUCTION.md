@@ -25,17 +25,17 @@ This document is intended for the project guide and evaluators who assess the wo
 
 | Section | Title | What it covers |
 |---|---|---|
-| 5 | Introduction | Background, purpose, and overview |
-| 6 | Project Definition | Problem statement, objectives, scope, and deliverables |
-| 7 | Project Profile | Key facts about the project at a glance |
-| 8 | Tools and Technology | Technology stack with justification, tools, and deployment environment |
-| 9 | Feasibility Study | Technical, economic, operational, schedule, and legal feasibility |
-| 10 | Modules of the System | The functional modules, their API endpoints, and the machine learning module |
-| 11 | Features of the System | What the system offers each user, including security features |
-| 12 | Users of the System | User roles and their permissions |
-| 13 | Architecture Diagram | System architecture and the key design decisions |
-| 14 | UML Diagrams | Class, use case, sequence, and activity diagrams |
-| 15 | Database Design | Entity-relationship diagram and data dictionary |
-| 16 | GUI Design | Mock screens of the main user interfaces |
-| 17 | MIS Reports Design | Design of the management reports |
-| 18 | Conclusion and Future Scope | Summary, testing, limitations, and future scope |
+| 1 | Introduction | Background, purpose, and overview |
+| 2 | Project Definition | Problem statement, objectives, scope, and deliverables |
+| 3 | Project Profile | Key facts about the project at a glance |
+| 4 | Tools and Technology | Technology stack with justification, tools, and deployment environment |
+| 5 | Feasibility Study | Technical, economic, operational, schedule, and legal feasibility |
+| 6 | Modules of the System | The functional modules, their API endpoints, and the machine learning module |
+| 7 | Features of the System | What the system offers each user, including security features |
+| 8 | Users of the System | User roles and their permissions |
+| 9 | Architecture Diagram | System architecture and the key design decisions |
+| 10 | UML Diagrams | Class, use case, sequence, and activity diagrams |
+| 11 | Database Design | Entity-relationship diagram and data dictionary |
+| 12 | GUI Design | Mock screens of the main user interfaces |
+| 13 | MIS Reports Design | Design of the management reports |
+| 14 | Conclusion and Future Scope | Summary, testing, limitations, and future scope |

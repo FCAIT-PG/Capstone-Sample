@@ -6,14 +6,14 @@ ShopSphere is divided into eight modules. Each module groups related functions, 
 
 | # | Module | Main users | Main tables |
 |---|---|---|---|
-| 10.3 | Authentication and Authorization | All | `users` |
-| 10.4 | Seller Management | Seller, Admin | `sellers` |
-| 10.5 | Product Management | Guest, Customer, Seller | `products` |
-| 10.6 | Cart | Customer | `cart_items` |
-| 10.7 | Order Management | Customer, Seller, Admin | `orders`, `order_items` |
-| 10.8 | Payment | Customer, system | `payments` |
-| 10.9 | Reporting (MIS) | Admin, Seller | Reads from several tables |
-| 10.10 | Category Suggestion (machine learning) | Seller | None (model file) |
+| 6.3 | Authentication and Authorization | All | `users` |
+| 6.4 | Seller Management | Seller, Admin | `sellers` |
+| 6.5 | Product Management | Guest, Customer, Seller | `products` |
+| 6.6 | Cart | Customer | `cart_items` |
+| 6.7 | Order Management | Customer, Seller, Admin | `orders`, `order_items` |
+| 6.8 | Payment | Customer, system | `payments` |
+| 6.9 | Reporting (MIS) | Admin, Seller | Reads from several tables |
+| 6.10 | Category Suggestion (machine learning) | Seller | None (model file) |
 
 ## 6.2 API Conventions
 

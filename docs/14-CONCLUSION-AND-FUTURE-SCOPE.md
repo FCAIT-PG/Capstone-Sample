@@ -10,13 +10,13 @@ The design decisions in section 9.3, in particular the single backend, stock res
 
 | Objective (section 2.2) | Outcome | Where it is described |
 |---|---|---|
-| 1. Secure registration and login with role-based access | Achieved | Sections 6.3, 7.1, 8 |
+| 1. Secure registration and login with role-based access | Achieved | Sections 6.3, 7.5, 8 |
 | 2. Sellers manage their own product listings | Achieved | Section 6.5 |
 | 3. Customers browse, search, and filter products | Achieved | Section 6.5 |
 | 4. Single cart and unified multi-seller checkout with online payment | Achieved | Sections 6.6 to 6.8 |
 | 5. Prevent overselling through stock reservation | Achieved | ADR-003 in section 9.3 |
 | 6. Per-item fulfilment tracking by sellers and customers | Achieved | Section 6.7 |
-| 7. Seller approval, order oversight, and MIS reports for administrators | Achieved | Sections 6.4, 6.5, 13 |
+| 7. Seller approval, order oversight, and MIS reports for administrators | Achieved | Sections 6.4, 6.9, 13 |
 | 8. Category suggestion using machine learning | Achieved | Section 6.10 |
 
 ## 14.3 Testing and Quality Assurance
